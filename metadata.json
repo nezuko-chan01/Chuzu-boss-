@@ -1,0 +1,7 @@
+{
+  "name": "Chuzu Boss Birthday Surprise",
+  "description": "A magical, interactive birthday experience for Chuzu Boss featuring a gift box, cake blowing, dolphin surprises, and personalized AI-powered wisdom.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
