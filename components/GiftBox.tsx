@@ -74,8 +74,8 @@ const GiftBox: React.FC<GiftBoxProps> = ({ onComplete, onSound }) => {
                 ))}
               </div>
 
-              <motion.div 
-                animate={{ 
+              <motion.div
+                animate={{
                   y: [0, -10, 0],
                   rotate: [0, 5, -5, 0]
                 }}
@@ -84,8 +84,8 @@ const GiftBox: React.FC<GiftBoxProps> = ({ onComplete, onSound }) => {
               >
                 🐬
               </motion.div>
-              
-              <motion.div 
+
+              <motion.div
                 initial={{ opacity: 0, scale: 0.8, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
@@ -106,21 +106,21 @@ const GiftBox: React.FC<GiftBoxProps> = ({ onComplete, onSound }) => {
 
         <div className="relative w-56 h-56 cursor-pointer" onClick={handleInteract}>
           <div className="absolute inset-0 bg-rose-500/10 blur-3xl scale-150 translate-y-12" />
-          
+
           {/* Main Box Base */}
           <div className="absolute inset-0 bg-rose-600 rounded-2xl shadow-inner border-b-[12px] border-rose-800" />
-          
+
           <AnimatePresence>
             {stage === 'wrapped' && (
               <motion.div exit={{ opacity: 0, scale: 1.5, rotate: 45 }} className="absolute inset-0 z-40">
                 {/* Ribbons */}
                 <div className="absolute top-1/2 left-0 w-full h-10 bg-amber-300/90 -translate-y-1/2 shadow-sm border-y border-white/20" />
                 <div className="absolute left-1/2 top-0 h-full w-10 bg-amber-300/90 -translate-x-1/2 shadow-sm border-x border-white/20" />
-                
+
                 {/* Ribbon Bow */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
-                  <motion.div 
-                    animate={{ scale: [1, 1.1, 1] }} 
+                  <motion.div
+                    animate={{ scale: [1, 1.1, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                     className="relative"
                   >
@@ -141,11 +141,11 @@ const GiftBox: React.FC<GiftBoxProps> = ({ onComplete, onSound }) => {
           {/* Unwrap Prompt */}
           <AnimatePresence>
             {stage === 'unwrapping' && (
-              <motion.div 
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: -60, opacity: 1 }}
-                exit={{ scale: 0, opacity: 0 }}
-                className="absolute left-1/2 -translate-x-1/2 w-[120%] h-16 bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl z-[60] flex items-center justify-center font-bold text-rose-600 uppercase text-[12px] tracking-[0.3em] border-2 border-rose-200"
+              <motion.div
+                initial={{ y: 20, x: "-50%", opacity: 0 }}
+                animate={{ y: -90, x: "-50%", opacity: 1 }}
+                exit={{ scale: 0, x: "-50%", opacity: 0 }}
+                className="absolute left-1/2 w-[140%] min-h-[4rem] px-4 py-2 bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl z-[60] flex items-center justify-center font-bold text-rose-600 uppercase text-[10px] sm:text-[12px] tracking-[0.2em] sm:tracking-[0.3em] border-2 border-rose-200 text-center whitespace-normal leading-tight pointer-events-none"
               >
                 Tap for the Secret Splash! 🌊
               </motion.div>
@@ -161,15 +161,15 @@ const GiftBox: React.FC<GiftBoxProps> = ({ onComplete, onSound }) => {
               {tapCount < 5 ? `Tap the Dolphin for more magic (${tapCount}/5)` : "You are the best Boss ever! 👑"}
             </p>
             {tapCount >= 5 && (
-               <motion.button 
-                 initial={{ scale: 0 }}
-                 animate={{ scale: 1 }}
-                 whileHover={{ scale: 1.1 }}
-                 onClick={onComplete}
-                 className="text-xs font-bold text-sky-500 uppercase tracking-widest border-b border-sky-200 pb-1"
-               >
-                 Continue to Wish...
-               </motion.button>
+              <motion.button
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                whileHover={{ scale: 1.1 }}
+                onClick={onComplete}
+                className="text-xs font-bold text-sky-500 uppercase tracking-widest border-b border-sky-200 pb-1"
+              >
+                Continue to Wish...
+              </motion.button>
             )}
           </motion.div>
         )}
