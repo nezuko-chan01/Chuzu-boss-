@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { 
-  Heart, 
-  ChevronRight, 
-  ChevronLeft, 
-  Volume2, 
+import {
+  Heart,
+  ChevronRight,
+  ChevronLeft,
+  Volume2,
   VolumeX,
   Sparkles,
   Gift
@@ -66,7 +66,7 @@ const App: React.FC = () => {
       if (isMusicPlaying) {
         audioRef.current.pause();
       } else {
-        audioRef.current.play().catch(() => {});
+        audioRef.current.play().catch(() => { });
       }
       setIsMusicPlaying(!isMusicPlaying);
     }
@@ -90,13 +90,13 @@ const App: React.FC = () => {
   const playDolphinSound = useCallback(() => {
     const sound = new Audio('https://www.myinstants.com/media/sounds/dolphin.mp3');
     sound.volume = 0.5;
-    sound.play().catch(() => {});
+    sound.play().catch(() => { });
   }, []);
 
   const playClickSound = useCallback(() => {
     const sound = new Audio('https://www.myinstants.com/media/sounds/soft-click.mp3');
     sound.volume = 0.1;
-    sound.play().catch(() => {});
+    sound.play().catch(() => { });
   }, []);
 
   const progress = (currentSection / (Section.ENDING)) * 100;
@@ -104,9 +104,9 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen relative overflow-hidden text-rose-900 selection:bg-rose-100">
       <BackgroundEffects />
-      
+
       <div className="fixed top-0 left-0 w-full h-1.5 z-50">
-        <motion.div 
+        <motion.div
           className="h-full bg-gradient-to-r from-orange-400 via-rose-400 to-amber-400 shadow-[0_0_15px_rgba(251,113,133,0.4)]"
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.8 }}
@@ -114,7 +114,7 @@ const App: React.FC = () => {
       </div>
 
       <div className="fixed top-6 right-6 z-50 flex gap-3">
-        <motion.button 
+        <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={toggleMusic}
@@ -157,24 +157,24 @@ const App: React.FC = () => {
 
         <AnimatePresence>
           {currentSection !== Section.WELCOME && currentSection !== Section.CHALLENGE && (
-            <motion.div 
-              initial={{ y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              className="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 z-50 bg-white/70 backdrop-blur-2xl p-4 rounded-3xl border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+            <motion.div
+              initial={{ y: 50, x: "-50%", opacity: 0 }}
+              animate={{ y: 0, x: "-50%", opacity: 1 }}
+              className="fixed bottom-4 md:bottom-8 left-1/2 flex items-center gap-3 md:gap-6 z-50 bg-white/70 backdrop-blur-2xl p-2.5 md:p-4 rounded-full md:rounded-3xl border border-white/80 shadow-[0_10px_40px_rgba(0,0,0,0.1)] max-w-[90vw]"
             >
-              <button 
+              <button
                 onClick={() => { playClickSound(); prevSection(); }}
                 className={`p-3 rounded-full transition-all ${currentSection === Section.GIFT ? 'text-rose-200 opacity-20 cursor-not-allowed' : 'text-orange-500 hover:bg-orange-50'}`}
                 disabled={currentSection === Section.GIFT}
               >
                 <ChevronLeft size={24} strokeWidth={3} />
               </button>
-              
+
               <div className="flex gap-3">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <div key={i} className="flex flex-col items-center relative">
-                    <motion.div 
-                      animate={{ 
+                    <motion.div
+                      animate={{
                         scale: i === currentSection ? 1.4 : 1,
                         backgroundColor: i === currentSection ? '#fb7185' : '#ffe4e6',
                         boxShadow: i === currentSection ? '0 0 10px rgba(251,113,133,0.5)' : 'none'
@@ -185,7 +185,7 @@ const App: React.FC = () => {
                 ))}
               </div>
 
-              <motion.button 
+              <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => { playClickSound(); nextSection(); }}
